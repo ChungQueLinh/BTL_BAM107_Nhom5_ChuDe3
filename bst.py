@@ -51,6 +51,7 @@ class BST:
             sp, s = cur, cur.right
             while s.left:
                 sp, s = s, s.left
+            cur.data = s.data
             if sp is cur:
                 sp.right = s.right
             else:
