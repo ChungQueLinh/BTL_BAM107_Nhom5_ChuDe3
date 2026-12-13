@@ -2,24 +2,13 @@
 """PHƯƠNG PHÁP 3 – CÂY NHỊ PHÂN TÌM KIẾM (BST, không tự cân bằng).
 Thêm/xóa bằng vòng lặp; duyệt trung thứ tự, tìm theo tên và liệt kê theo tiền tố cài ĐỆ QUY."""
 import sys
-# MỤC 4 – PHÂN TÍCH ĐỘ PHỨC TẠP (n = số liên hệ, h = chiều cao cây, k = số kết quả)
-#   Thao tác          Tốt nhất        Trung bình        Xấu nhất
-#   Tìm theo tên      O(1 + k)        O(log n + k)      O(n)            (cây suy biến khi nạp theo thứ tự chữ cái: h = n)
-#   Thêm              O(1)            O(log n)          O(n)
-#   Xóa               O(1)            O(log n)          O(n)
-#   Tìm theo số       O(n)            O(n)              O(n)            (duyệt hết cây)
-#   In theo chữ cái   O(n)            O(n)              O(n)            (duyệt trung thứ tự đệ quy, T(n)=T(k)+T(n-k-1)+O(1))
-#   Tiền tố           O(h + k)        O(log n + k)      O(n)
-#   Bộ nhớ: O(n) – mỗi nút có dữ liệu + 2 con trỏ; đệ quy dùng O(h) ngăn xếp
 from common import base_key, make_key, norm_phone, merge_sort
 
 sys.setrecursionlimit(max(sys.getrecursionlimit(), 20000))   # BST suy biến sâu hàng nghìn mức vẫn duyệt được
 
-
 class BNode:
     def __init__(self, data):
         self.data, self.left, self.right = data, None, None
-
 
 class BST:
     label = "BST"
@@ -62,7 +51,6 @@ class BST:
             sp, s = cur, cur.right
             while s.left:
                 sp, s = s, s.left
-            # Lỗi tự nhiên: nối nhánh con của nút kế vị trước khi gán dữ liệu mới cho cur
             if sp is cur:
                 sp.right = s.right
             else:
@@ -79,7 +67,7 @@ class BST:
         self.n -= 1
         return removed
 
-    # ---------------------------------------------------------------- các hàm đệ quy
+    # các hàm đệ quy
     def find_by_name(self, name):
         out = []
         _find(self.root, base_key(name), out)
@@ -145,8 +133,7 @@ def _prefix(node, pb, out):
     if node is None:
         return
     nb = node.data.key[0]
-    # Lỗi tự nhiên: dùng `>` thay vì `>=` khi kiểm tra nhánh trái ở biên tiền tố
-    if nb > pb:
+    if nb >= pb:
         _prefix(node.left, pb, out)
     if nb.startswith(pb):
         out.append(node.data)
