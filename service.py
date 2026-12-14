@@ -73,9 +73,13 @@ class Service:
             found = {"phone": self.book.find_by_phone, "prefix": self.book.prefix}.get(mode, self.book.find_by_name)(text)
         except ValueError as e:
             return False, str(e), []
-        for c in reversed(found[:self.recent.k]):
-            self.recent.touch(c)
-        return True, "Tìm thấy %d liên hệ" % len(found), found
+       Note= ""
+       if mode == "name" and not found:
+           b= base_key(text)
+           found= " (tên có chứa '%s')" % text
+       for c in reversed(found[:self.recent.k]}:
+           self.recent.touch(c)
+       return  True, "Tìm thấy %d liên hệ %s" %(len(found), note), found
 
     # Hoàn tác, gộp trùng
     def undo(self):
