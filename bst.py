@@ -56,7 +56,6 @@ class BST:
                 sp.right = s.right
             else:
                 sp.left = s.right
-            cur.data = s.data
         else:                                         # lá hoặc 1 con
             child = cur.left or cur.right
             if parent is None:
