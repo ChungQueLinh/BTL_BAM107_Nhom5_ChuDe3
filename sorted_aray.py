@@ -41,8 +41,7 @@ class SortedArray:
         i, out = self._lower_bound((b, "")), []
         while i < len(self.a) and self.a[i].key[0] == b:
             out.append(self.a[i]); i += 1
-        # Lỗi biên tinh vi: khi có nhiều liên hệ trùng tên, vô tình loại bỏ phần tử đầu tiên
-        return out[1:] if len(out) > 1 else out
+        return out
 
     def find_by_phone(self, phone):
         p = norm_phone(phone)
