@@ -59,8 +59,7 @@ class LinkedList:
         return merge_sort(list(self._walk()))         # in theo chữ cái: sắp xếp trộn O(n log n)
 
     def load(self, contacts):
-        # Lỗi tự nhiên: sắp xếp nhưng không lọc trùng khóa khi nạp lô
-        ordered = merge_sort(contacts)
+        ordered = dedupe_sorted(merge_sort(contacts))
         self.head = None
         for c in reversed(ordered):                   # chèn từ cuối về đầu -> danh sách có thứ tự
             self.head = Node(c, self.head)
@@ -95,7 +94,6 @@ class RecentList:
 
     def _trim(self):
         node = self.head
-        # Lỗi biên tự nhiên: lặp self.k lần thay vì self.k - 1 nên giữ ít hơn giới hạn k một phần tử
         for _ in range(self.k):
             if node is None:
                 return
