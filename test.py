@@ -41,7 +41,7 @@ def keys(lst):
     return [c.key for c in lst]
 
 
-# ---------------------------------------------------------------- thêm, kiểm tra dữ liệu
+# Thêm, kiểm tra dữ liệu
 @case("Thêm 5 liên hệ hợp lệ (cả 3 cấu trúc)")
 def _(): return all(len(make(c)) == 5 for c in ALL)
 
@@ -64,7 +64,7 @@ def _(): return raises(lambda: Contact("   ", "0912345678"))
 def _(): return raises(lambda: Contact("A", "0912345678", "Người lạ"))
 
 
-# ---------------------------------------------------------------- tìm kiếm
+# Tìm kiếm
 @case("Tìm theo tên: 2 kết quả, số nhỏ đứng trước")
 def _(): return all([x.phone for x in make(c).find_by_name("Nguyễn Văn An")] == ["0900000001", "0912345678"] for c in ALL)
 
@@ -92,7 +92,7 @@ def _():
     return True
 
 
-# ---------------------------------------------------------------- xóa, thứ tự
+# Xóa, thứ tự
 @case("Xóa liên hệ tồn tại")
 def _(): return all((lambda b: (b.remove("Lê Hoàng Dũng", "0933333333").name, len(b)))(make(c)) == ("Lê Hoàng Dũng", 4) for c in ALL)
 
@@ -128,7 +128,7 @@ def _():
     return out[0][0] == 2000 and out[0] == out[1] == out[2]
 
 
-# ---------------------------------------------------------------- sắp xếp, tìm nhị phân, đệ quy
+# Sắp xếp, tìm nhị phân, đệ quy
 @case("Sắp xếp trộn khớp sorted() trên 5.000 phần tử")
 def _(): d = generate(5000, 11); return keys(merge_sort(d)) == sorted(keys(d))
 
@@ -171,7 +171,7 @@ def _():
     return keys(books[0].items()) == keys(books[1].items()) == keys(books[2].items())
 
 
-# ---------------------------------------------------------------- dịch vụ
+# Dịch vụ
 @case("Liên hệ gần đây giữ đúng k phần tử, mới nhất ở đầu")
 def _():
     r = RecentList(3); cs = generate(10, 20)
@@ -230,7 +230,7 @@ def _():
     return True
 
 
-# ---------------------------------------------------------------- CSV, dữ liệu mẫu
+# CSV, dữ liệu mẫu
 @case("Ghi rồi đọc lại CSV 500 liên hệ")
 def _():
     cs = generate(500, 24)
@@ -257,7 +257,7 @@ if __name__ == "__main__":
     for i, (name, fn) in enumerate(CASES, 1):
         try:
             ok = bool(fn())
-        except Exception as e:                       # lỗi bất ngờ cũng tính là trượt
+        except Exception as e:                       
             ok, name = False, "%s [NGOẠI LỆ %s: %s]" % (name, type(e).__name__, e)
         fails += not ok
         print("TC%02d  %-6s %s" % (i, "ĐẠT" if ok else "TRƯỢT", name))
