@@ -1,21 +1,10 @@
 """PHƯƠNG PHÁP 2 – DANH SÁCH MÓC NỐI đơn (chèn đầu, không sắp xếp).
 Cùng tệp có thêm hai danh sách móc nối phụ: RecentList (liên hệ gần đây, giới hạn k) và UndoStack (ngăn xếp hoàn tác)."""
-# MỤC 4 – PHÂN TÍCH ĐỘ PHỨC TẠP (n = số liên hệ, k = số kết quả trả về)
-#   Thao tác          Tốt nhất        Trung bình      Xấu nhất
-#   Tìm theo tên      O(n)            O(n)            O(n)            (danh sách không có thứ tự, phải duyệt hết)
-#   Thêm              O(n)            O(n)            O(n)            (kiểm tra trùng khóa O(n) + chèn đầu O(1))
-#   Xóa               O(1)            O(n)            O(n)            (xóa ở đầu là O(1))
-#   Tìm theo số       O(1)            O(n)            O(n)
-#   In theo chữ cái   O(n log n)      O(n log n)      O(n log n)      (sắp xếp trộn)
-#   RecentList.touch  O(k)            ;  UndoStack.push/pop  O(1)
-#   Bộ nhớ: O(n) – mỗi nút có dữ liệu + con trỏ next
 from common import base_key, make_key, norm_phone, merge_sort, dedupe_sorted
-
 
 class Node:
     def __init__(self, data, nxt=None):
         self.data, self.next = data, nxt
-
 
 class LinkedList:
     label = "Danh sách móc nối"
