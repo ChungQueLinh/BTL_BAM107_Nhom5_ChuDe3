@@ -94,7 +94,7 @@ class RecentList:
 
     def _trim(self):
         node = self.head
-        for _ in range(self.k):
+        for _ in range(self.k-1):
             if node is None:
                 return
             node = node.next
