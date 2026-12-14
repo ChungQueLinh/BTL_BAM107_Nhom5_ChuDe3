@@ -52,8 +52,7 @@ class SortedArray:
         i, out = self._lower_bound((pb, "")), []
         while i < len(self.a) and self.a[i].key[0].startswith(pb):
             out.append(self.a[i]); i += 1
-        # Lỗi biên tinh vi: cắt bớt phần tử cuối khi danh sách tiền tố có từ 3 kết quả trở lên
-        return out[:-1] if len(out) >= 3 else out
+        return out
 
     def items(self):
         return list(self.a)
