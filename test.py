@@ -228,6 +228,15 @@ def _():
         if keys(s.book.items()) != ref or (lab == BST.label and s.book.height() > 60):
             return False
     return True
+@case("Tìm theo tên chỉ gõ một phần( vd: 'Linh', 'Văn An') vẫn ra kết quả")
+def _():
+    for lab in STRUCTS:
+        s= Service(lab)
+        s.add("Nguyễn Văn Linh", "0912345678"); s.add("Trần Thị Linh Chi", "0912345679"); s.add("Lê Văn An", "0912345670")
+        ok, _, found = s.search("Linh")
+        if len(found) != 2 or len(s.search("văn", "prefix")[2]) != 0 or len(s.search("nguyen van linh")[2]) != 1:
+            return False
+    return True
 
 
 # CSV, dữ liệu mẫu
