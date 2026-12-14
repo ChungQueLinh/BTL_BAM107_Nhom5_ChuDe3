@@ -1,12 +1,4 @@
 """PHƯƠNG PHÁP 1 – MẢNG SẮP XẾP: giữ mảng luôn theo thứ tự khóa, tìm bằng tìm kiếm nhị phân tự viết."""
-# MỤC 4 – PHÂN TÍCH ĐỘ PHỨC TẠP (n = số liên hệ, k = số kết quả trả về)
-#   Thao tác          Tốt nhất        Trung bình      Xấu nhất
-#   Tìm theo tên      O(log n + k)    O(log n + k)    O(log n + k)    (tìm nhị phân)
-#   Thêm              O(log n)        O(n)            O(n)            (tìm vị trí O(log n) + dồn phần tử O(n))
-#   Xóa               O(log n)        O(n)            O(n)
-#   Tìm theo số       O(1)            O(n)            O(n)            (duyệt tuần tự)
-#   In theo chữ cái   O(n)            O(n)            O(n)            (mảng đã có thứ tự)
-#   Bộ nhớ: O(n) – một con trỏ cho mỗi liên hệ
 from common import base_key, make_key, norm_phone, merge_sort, dedupe_sorted
 
 
