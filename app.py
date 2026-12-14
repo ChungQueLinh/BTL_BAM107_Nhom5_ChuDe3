@@ -68,7 +68,7 @@ class App(tk.Tk):
         self.msg((note + " – " if note else "") + "%d liên hệ%s" % (len(contacts), extra))
 
     def show_all(self, note):
-        # Lỗi tự nhiên: gọi fill trước và bỏ qua refresh khi hiển thị lại toàn bộ danh sách
+        self.refresh()
         self.fill(self.svc.book.items(), note)
 
     def refresh(self):
@@ -120,8 +120,7 @@ class App(tk.Tk):
         if not sel:
             return messagebox.showinfo("Chưa chọn", "Hãy chọn một dòng trong bảng")
         name, phone = self.tree.item(sel[0], "values")[1:3]
-        # Lỗi tự nhiên: truyền trực tiếp phone thay vì chuẩn hóa số 0 đầu
-        ok, text = self.svc.delete(name, str(phone))
+        ok, text = self.svc.delete(name, "0" + str(phone).lstrip("0"))   # Treeview có thể làm mất số 0 đầu
         self.show_all(text)
 
     def on_undo(self):
