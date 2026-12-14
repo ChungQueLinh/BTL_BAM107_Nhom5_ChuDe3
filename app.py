@@ -19,7 +19,7 @@ class App(tk.Tk):
         self.build()
         self.show_all("Đã nạp 1.000 liên hệ mẫu (seed 2026)")
 
-    # ---------------------------------------------------------------- dựng giao diện
+    # Dựng giao diện
     def build(self):
         top = ttk.Frame(self, padding=6); top.pack(fill="x")
         ttk.Label(top, text="Cấu trúc:").pack(side="left")
@@ -59,7 +59,7 @@ class App(tk.Tk):
         self.status = tk.StringVar()
         ttk.Label(self, textvariable=self.status, relief="sunken", anchor="w", padding=4).pack(fill="x", side="bottom")
 
-    # ---------------------------------------------------------------- hiển thị
+    # Hiển thị
     def fill(self, contacts, note=""):
         self.tree.delete(*self.tree.get_children())
         for i, c in enumerate(contacts[:MAX_ROWS], 1):
@@ -80,7 +80,7 @@ class App(tk.Tk):
     def msg(self, text):
         self.status.set("[%s] %s" % (self.svc.label, text))
 
-    # ---------------------------------------------------------------- sự kiện
+    # Sự kiện
     def on_switch(self, _=None):
         self.svc.switch(self.cb.get()); self.show_all("Đã đổi cấu trúc")
 
