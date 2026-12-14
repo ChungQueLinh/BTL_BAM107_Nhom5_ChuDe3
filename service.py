@@ -38,7 +38,7 @@ class Service:
     def export_csv(self, path):
         write_csv(path, self.book.items())
 
-    # ---------------------------------------------------------------- thêm / xóa / tìm
+    # Thêm / xóa / tìm
     def add(self, name, phone, group="Khác"):
         try:
             c = Contact(name, phone, group)
@@ -68,8 +68,7 @@ class Service:
         if not text:
             return False, "Hãy nhập nội dung cần tìm", []
         if mode == "auto":
-            # Lỗi tự nhiên: chỉ kiểm tra ký tự số thuần sau khi bỏ '+' và khoảng trắng, bỏ sót dấu phân tách như '-' hay '.'
-            mode = "phone" if text.replace("+", "").replace(" ", "").isdigit() else "name"
+            mode = "phone" if text.replace("+", "").replace(" ", "").replace("-", "").replace(".", "").isdigit() else "name"
         try:
             found = {"phone": self.book.find_by_phone, "prefix": self.book.prefix}.get(mode, self.book.find_by_name)(text)
         except ValueError as e:
@@ -78,7 +77,7 @@ class Service:
             self.recent.touch(c)
         return True, "Tìm thấy %d liên hệ" % len(found), found
 
-    # ---------------------------------------------------------------- hoàn tác, gộp trùng
+    # Hoàn tác, gộp trùng
     def undo(self):
         op = self.undo_stack.pop()
         if op is None:
@@ -93,8 +92,6 @@ class Service:
             keeper.note = old_note
             for o in others:
                 self.book.add(o)
-            # Lỗi tự nhiên: gọi nhầm discard cho keeper khi hoàn tác gộp trùng
-            self.recent.discard(keeper)
         return True, "Đã hoàn tác lần gộp trùng số"
 
     def merge_duplicates(self):
