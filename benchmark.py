@@ -57,8 +57,7 @@ def bst_height(ns_random, ns_sorted, seed=2026):
     for n in ns_random:
         b = BST(); b.load(generate(n, seed)); rand[n] = b.height()
     for n in ns_sorted:
-        # Lỗi tự nhiên: nạp danh sách đảo ngược thay vì sắp xếp theo thứ tự chữ cái
-        b = BST(); b.load(list(reversed(generate(n, seed)))); srt[n] = b.height()
+        b = BST(); b.load(merge_sort(generate(n, seed))); srt[n] = b.height()
     return rand, srt
 
 
