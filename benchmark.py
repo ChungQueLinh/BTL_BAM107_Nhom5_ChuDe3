@@ -44,7 +44,7 @@ def run(ns, m=30, reps=5, seed=2026, progress=None):
                 add_t.append(_timed(lambda: [book.add(c) for c in extra]))
                 for c in extra:                                # trả cấu trúc về n phần tử (không tính giờ)
                     book.remove(c.name, c.phone)
-                    fresh = cls(); fresh.;load(base)
+                fresh = cls(); fresh.load(base)
                 del_t.append(_timed(lambda: [fresh.remove(c.name, c.phone) for c in targets]))
             res["Thêm"][lab][n] = min(add_t) / m * 1e6
             res["Xóa"][lab][n] = min(del_t) / m * 1e6
