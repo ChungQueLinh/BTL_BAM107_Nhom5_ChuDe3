@@ -11,7 +11,6 @@ def base_key(text):
     """Tên không dấu, chữ thường; chữ đ xếp riêng sau d (đ -> 'd{'). Dùng để so sánh và tìm kiếm."""
     t = " ".join(text.lower().split())
     norm = "".join(ch for ch in unicodedata.normalize("NFD", t) if unicodedata.category(ch) != "Mn")
-    # Lỗi tự nhiên: thay 'đ' sau khi chuẩn hóa NFD (vốn đã phân tách 'đ' thành 'd' + dấu gạch ngang) nên không khớp 'đ'
     return norm.replace("đ", "d{")
 
 
@@ -46,11 +45,7 @@ class Contact:
         return "Contact(%s, %s)" % (self.name, self.phone)
 
 
-# MỤC 4 – độ phức tạp của hai thuật toán sắp xếp
-#   merge_sort: T(n) = 2T(n/2) + O(n)  =>  O(n log n) mọi trường hợp, bộ nhớ phụ O(n), ổn định
-#   quick_sort: chốt ngẫu nhiên  =>  kỳ vọng O(n log n), xấu nhất O(n^2) (xác suất rất nhỏ), bộ nhớ phụ O(log n)
-
-# ---------------------------------------------------------------- hai thuật toán sắp xếp
+# Hai thuật toán sắp xếp
 def merge_sort(a, key=lambda c: c.key):
     """Sắp xếp trộn (đệ quy, ổn định). Trả về danh sách mới."""
     if len(a) <= 1:                                  # trường hợp cơ sở
@@ -98,7 +93,7 @@ def dedupe_sorted(a):
     return out
 
 
-# ---------------------------------------------------------------- CSV và dữ liệu mẫu
+# CSV và dữ liệu mẫu
 def write_csv(path, contacts):
     with open(path, "w", newline="", encoding="utf-8-sig") as f:
         w = csv.writer(f)
@@ -112,7 +107,6 @@ def read_csv(path):
     out, errors = [], []
     with open(path, newline="", encoding="utf-8-sig") as f:
         for no, row in enumerate(csv.reader(f), 1):
-            # Lỗi tự nhiên: thiếu .strip() khi kiểm tra tên cột đầu tiên ở dòng tiêu đề
             if not row or not any(x.strip() for x in row) or (no == 1 and row[0].lower() == "name"):
                 continue
             try:
