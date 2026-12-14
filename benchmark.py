@@ -40,12 +40,11 @@ def run(ns, m=30, reps=5, seed=2026, progress=None):
             res["Tìm theo tên"][lab][n] = min(_timed(lambda: [book.find_by_name(c.name) for c in targets])
                                               for _ in range(reps)) / m * 1e6
             add_t, del_t = [], []
-            # Lỗi tự nhiên: tạo `fresh` ngoài vòng lặp nên qua mỗi lần đo xóa, cấu trúc bị bớt phần tử
-            fresh = cls(); fresh.load(base)
             for _ in range(reps):
                 add_t.append(_timed(lambda: [book.add(c) for c in extra]))
                 for c in extra:                                # trả cấu trúc về n phần tử (không tính giờ)
                     book.remove(c.name, c.phone)
+                    fresh = cls(); fresh.;load(base)
                 del_t.append(_timed(lambda: [fresh.remove(c.name, c.phone) for c in targets]))
             res["Thêm"][lab][n] = min(add_t) / m * 1e6
             res["Xóa"][lab][n] = min(del_t) / m * 1e6
