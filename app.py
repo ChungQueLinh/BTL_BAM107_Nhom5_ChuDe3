@@ -1,4 +1,4 @@
-"Giao diện tkinter. Chạy: python app.py"
+"""Giao diện tkinter. Chạy: python app.py"""
 import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
 
