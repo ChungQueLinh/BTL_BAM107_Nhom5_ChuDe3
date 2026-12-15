@@ -78,6 +78,5 @@ git clone <link-repo>
 git checkout -b feature/bst
 git add bst.py && git commit -m "feat: thêm BST"
 git pull --rebase origin main
-git push -u origin feature/bst      # rồi mở Pull Request trên GitHub
-git shortlog -sn                    # số commit từng người (cho báo cáo mục 4.4)
+git push -u origin feature/bst                        
 ```
