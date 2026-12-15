@@ -31,8 +31,7 @@ class BST:
                 if cur.left is None:
                     cur.left = node; break
                 cur = cur.left
-            # Lỗi 1: viết nhầm '<' thay vì '>' ở nhánh rẽ sang phải
-            elif c.key < cur.data.key:
+            elif c.key > cur.data.key:
                 if cur.right is None:
                     cur.right = node; break
                 cur = cur.right
