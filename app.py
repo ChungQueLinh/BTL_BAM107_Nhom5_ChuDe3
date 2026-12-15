@@ -6,7 +6,7 @@ from common import GROUPS, generate
 from service import STRUCTS, Service
 
 MODES = {"Tự nhận dạng (tên / số)": "auto", "Theo tên": "name", "Theo số điện thoại": "phone", "Theo tiền tố tên": "prefix"}
-MAX_ROWS = 1000
+MAX_ROWS = 2000
 
 
 class App(tk.Tk):
@@ -87,7 +87,7 @@ class App(tk.Tk):
     def on_generate(self):
         try:
             n = int(self.sp_n.get())
-            assert 0 < n <= 100000
+            assert 1 <= n <= 100000
         except (ValueError, AssertionError):
             return messagebox.showerror("Sai dữ liệu", "n phải là số nguyên từ 1 đến 100000")
         self.svc.load(generate(n)); self.show_all("Đã sinh %d liên hệ (seed 2026)" % n)
