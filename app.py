@@ -26,7 +26,7 @@ class App(tk.Tk):
         self.cb = ttk.Combobox(top, state="readonly", width=24, values=list(STRUCTS)); self.cb.set(self.svc.label)
         self.cb.pack(side="left", padx=4); self.cb.bind("<<ComboboxSelected>>", self.on_switch)
         self.sp_n = ttk.Spinbox(top, from_=1000, to=100000, increment=1000, width=8); self.sp_n.set(10000)
-        ttk.Button(top, text="Sinh dữ liệu n =", command=self.on_generate).pack(side="left", padx=(14, 2))
+        ttk.Button(top, text=" n =", command=self.on_generate).pack(side="left", padx=(14, 2))
         self.sp_n.pack(side="left")
         for text, cmd in (("Nạp CSV", self.on_import), ("Lưu CSV", self.on_export)):
             ttk.Button(top, text=text, command=cmd).pack(side="left", padx=3)
@@ -46,7 +46,7 @@ class App(tk.Tk):
             self.tree.heading(c, text=t); self.tree.column(c, width=w, anchor="center" if c in ("stt", "phone") else "w")
         sb = ttk.Scrollbar(mid, command=self.tree.yview); self.tree.configure(yscrollcommand=sb.set)
         self.tree.pack(side="left", fill="both", expand=True); sb.pack(side="left", fill="y")
-        rf = ttk.LabelFrame(mid, text="Liên hệ gần đây (k)", padding=6); rf.pack(side="left", fill="y", padx=(8, 0))
+        rf = ttk.LabelFrame(mid, text="Liên hệ gần đây", padding=6); rf.pack(side="left", fill="y", padx=(8, 0))
         self.sp_k = ttk.Spinbox(rf, from_=1, to=30, width=5, command=self.on_k); self.sp_k.set(self.svc.recent.k); self.sp_k.pack()
         self.lst = tk.Listbox(rf, width=30, height=18); self.lst.pack(fill="y", expand=True, pady=4)
 
