@@ -6,7 +6,7 @@ from common import GROUPS, generate
 from service import STRUCTS, Service
 
 MODES = {"Tự nhận dạng (tên / số)": "auto", "Theo tên": "name", "Theo số điện thoại": "phone", "Theo tiền tố tên": "prefix"}
-MAX_ROWS = 2000
+MAX_ROWS = 100000
 
 
 class App(tk.Tk):
@@ -17,7 +17,7 @@ class App(tk.Tk):
         self.svc = Service()
         self.svc.load(generate(1000))
         self.build()
-        self.show_all("Đã nạp 1.000 liên hệ mẫu (seed 2026)")
+        self.show_all("")
 
     # Dựng giao diện
     def build(self):
