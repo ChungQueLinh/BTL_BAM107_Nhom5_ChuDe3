@@ -1,8 +1,9 @@
 """Lớp dịch vụ: nối giao diện với cấu trúc đang chọn. Thêm, tìm, xóa, hoàn tác xóa, liên hệ gần đây, gộp trùng số."""
 import random
+import re
 
 from bst import BST
-from common import Contact, merge_sort, norm_phone, read_csv, write_csv
+from common import Contact, base_key, merge_sort, norm_phone, read_csv, write_csv
 from linked_list import LinkedList, RecentList, UndoStack
 from sorted_array import SortedArray
 
@@ -69,17 +70,28 @@ class Service:
             return False, "Hãy nhập nội dung cần tìm", []
         if mode == "auto":
             mode = "phone" if text.replace("+", "").replace(" ", "").replace("-", "").replace(".", "").isdigit() else "name"
-        try:
-            found = {"phone": self.book.find_by_phone, "prefix": self.book.prefix}.get(mode, self.book.find_by_name)(text)
-        except ValueError as e:
-            return False, str(e), []
-       Note= ""
-       if mode == "name" and not found:
-           b= base_key(text)
-           found= " (tên có chứa '%s')" % text
-       for c in reversed(found[:self.recent.k]}:
-           self.recent.touch(c)
-       return  True, "Tìm thấy %d liên hệ %s" %(len(found), note), found
+        note= ""
+        if mode == "phone":
+            digits = re.sub(r"\D", "", text)
+            if len(digits) < 2:
+                return False, "Nhập ít nhất 2 chữ số", []
+            try:
+                found = self.book.find_by_phone(text)
+            except ValueError:
+                found = []
+            if not found:
+                found = [c for c in self.book.items() if digits in c.phone]
+                note = " (số có chứa '%s')" % digits
+        else:
+            found = {"prefix": self.book.prefix}.get(mode, self.book.find_by_name)(text)
+        if mode == "name" and not found:                 # không trùng khớp cả tên -> tìm tên CÓ CHỨA chuỗi (vd: "linh")
+            b = base_key(text)
+            found = [c for c in self.book.items() if b in c.key[0]]
+            note = " (tên có chứa '%s')" % text
+        for c in reversed(found[:self.recent.k]):
+            self.recent.touch(c)
+        return True, "Tìm thấy %d liên hệ%s" % (len(found), note), found
+        
 
     # Hoàn tác, gộp trùng
     def undo(self):
