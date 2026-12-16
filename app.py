@@ -54,7 +54,7 @@ class App(tk.Tk):
         ttk.Label(ef, text="Tên:").pack(side="left"); self.ent_name = ttk.Entry(ef, width=24); self.ent_name.pack(side="left", padx=3)
         ttk.Label(ef, text="SĐT:").pack(side="left"); self.ent_phone = ttk.Entry(ef, width=14); self.ent_phone.pack(side="left", padx=3)
         self.cb_group = ttk.Combobox(ef, state="readonly", width=11, values=GROUPS); self.cb_group.set("Khác"); self.cb_group.pack(side="left", padx=3)
-        ttk.Label(ef, text = "Ghi chú:").pack(side="Left"); self.ent_note = ttk.Entry(ef, width=18); self.ent_note.pack(side="left", padx=3)
+        ttk.Label(ef, text = "Ghi chú:").pack(side="left"); self.ent_note = ttk.Entry(ef, width=18); self.ent_note.pack(side="left", padx=3)
         for text, cmd in (("Thêm", self.on_add), ("Xóa dòng chọn", self.on_delete), ("Hoàn tác", self.on_undo), ("Gộp trùng số", self.on_merge)):
             ttk.Button(ef, text=text, command=cmd).pack(side="left", padx=3)
         self.status = tk.StringVar()
@@ -79,7 +79,8 @@ class App(tk.Tk):
             self.lst.insert("end", "%s – %s" % (c.name, c.phone))
 
     def msg(self, text):
-        clean_text = text.replace(" (Có thể hoàn tác)", "").replace("(Có thể hoàn tác)", "")
+        clean_text = text.replace((" (Có thể hoàn tác)", "").replace("(Có thể hoàn tác)", "").replace(" (có thể hoàn tác)", "")
+            .replace("(có thể hoàn tác)", ""))
         self.status.set(clean_text)
 
     # Sự kiện
@@ -112,7 +113,7 @@ class App(tk.Tk):
         self.refresh(); self.fill(found if ok else [], text)
 
     def on_add(self):
-        ok, text = self.svc.add(self.ent_name.get(), self.ent_phone.get(), self.cb_group.get(), selt.ent_note.get())
+        ok, text = self.svc.add(self.ent_name.get(), self.ent_phone.get(), self.cb_group.get(), self.ent_note.get())
         if ok:
             self.ent_name.delete(0, "end"); self.ent_phone.delete(0, "end"); selt.ent_note.delete(0, "end")
         self.show_all(text)
