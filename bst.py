@@ -121,7 +121,7 @@ def _find(node, b, out):
     if node is None:
         return
     nb = node.data.key[0]
-    if b < nb:
+    if b <= nb:
         _find(node.left, b, out)
     if nb == b:
         out.append(node.data)
@@ -134,7 +134,7 @@ def _prefix(node, pb, out):
     if node is None:
         return
     nb = node.data.key[0]
-    if nb > pb:
+    if nb >= pb:
         _prefix(node.left, pb, out)
     if nb.startswith(pb):
         out.append(node.data)
