@@ -79,7 +79,8 @@ class App(tk.Tk):
             self.lst.insert("end", "%s – %s" % (c.name, c.phone))
 
     def msg(self, text):
-        self.status.set("[%s] %s" % (self.svc.label, text))
+        clean_text = text.replace(" (Có thể hoàn tác)", "").replace("(Có thể hoàn tác)", "")
+        self.status.set(clean_text)
 
     # Sự kiện
     def on_switch(self, _=None):
