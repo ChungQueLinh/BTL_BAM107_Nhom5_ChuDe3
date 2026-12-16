@@ -79,7 +79,7 @@ class App(tk.Tk):
             self.lst.insert("end", "%s – %s" % (c.name, c.phone))
 
     def msg(self, text):
-        clean_text = text.replace((" (Có thể hoàn tác)", "").replace("(Có thể hoàn tác)", "").replace(" (có thể hoàn tác)", "")
+        clean_text = (text.replace(" (Có thể hoàn tác)", "").replace("(Có thể hoàn tác)", "").replace(" (có thể hoàn tác)", "")
             .replace("(có thể hoàn tác)", ""))
         self.status.set(clean_text)
 
@@ -115,7 +115,7 @@ class App(tk.Tk):
     def on_add(self):
         ok, text = self.svc.add(self.ent_name.get(), self.ent_phone.get(), self.cb_group.get(), self.ent_note.get())
         if ok:
-            self.ent_name.delete(0, "end"); self.ent_phone.delete(0, "end"); selt.ent_note.delete(0, "end")
+            self.ent_name.delete(0, "end"); self.ent_phone.delete(0, "end"); self.ent_note.delete(0, "end")
         self.show_all(text)
 
     def on_delete(self):
