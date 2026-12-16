@@ -112,9 +112,9 @@ class App(tk.Tk):
         self.refresh(); self.fill(found if ok else [], text)
 
     def on_add(self):
-        ok, text = self.svc.add(self.ent_name.get(), self.ent_phone.get(), self.cb_group.get())
+        ok, text = self.svc.add(self.ent_name.get(), self.ent_phone.get(), self.cb_group.get(), selt.ent_note.get())
         if ok:
-            self.ent_name.delete(0, "end"); self.ent_phone.delete(0, "end")
+            self.ent_name.delete(0, "end"); self.ent_phone.delete(0, "end"); selt.ent_note.delete(0, "end")
         self.show_all(text)
 
     def on_delete(self):
