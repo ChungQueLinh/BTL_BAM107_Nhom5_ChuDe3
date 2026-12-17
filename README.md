@@ -12,7 +12,7 @@ Ngoài ra chương trình có sắp xếp trộn/nhanh, danh sách liên hệ g�
 
 | Thành viên | MSV | File phụ trách | Mục của đề |
 |---|---|---|---|
-| Phạm Thanh Thảo | 257460112015 | `common.py`, `sorted_array.py`, `benchmark.py` | dữ liệu, mảng sắp xếp, sắp xếp, thực nghiệm |
+| Phạm Thanh Thảo | 257460112021 | `common.py`, `sorted_array.py`, `benchmark.py` | dữ liệu, mảng sắp xếp, sắp xếp, thực nghiệm |
 | Trần Minh Ánh | 257460112003 | `linked_list.py`, `service.py`, `test.py` | danh sách móc nối, gần đây, hoàn tác, gộp trùng |
 | Chung Quế Linh | 257460112029 | `bst.py`, `app.py` | BST, đệ quy, giao diện |
 
