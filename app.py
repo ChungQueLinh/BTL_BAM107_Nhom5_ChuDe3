@@ -98,7 +98,10 @@ class App(tk.Tk):
     def on_import(self):
         path = filedialog.askopenfilename(filetypes=[("CSV", "*.csv")])
         if path:
-            n, errors = self.svc.import_csv(path)
+            try:
+                n, errors = self.svc.import_csv(path)
+            except (UnicodeDecodeError, OSError) as e:
+                return messagebox.showerror("Không đọc được file", str(e))
             self.show_all("Nạp %d liên hệ, %d dòng lỗi" % (n, len(errors)))
             if errors:
                 messagebox.showwarning("Dòng sai định dạng", "\n".join("Dòng %d: %s" % e for e in errors[:15]))
@@ -106,7 +109,11 @@ class App(tk.Tk):
     def on_export(self):
         path = filedialog.asksaveasfilename(defaultextension=".csv", filetypes=[("CSV", "*.csv")])
         if path:
-            self.svc.export_csv(path); self.msg("Đã lưu " + path)
+            try:
+                self.svc.export_csv(path)
+            except OSError as e:
+                return messagebox.showerror("Không lưu được file", str(e))
+            self.msg("Đã lưu " + path)
 
     def on_search(self):
         ok, text, found = self.svc.search(self.ent_q.get(), MODES[self.cb_mode.get()])
@@ -123,7 +130,7 @@ class App(tk.Tk):
         if not sel:
             return messagebox.showinfo("Chưa chọn", "Hãy chọn một dòng trong bảng")
         name, phone = self.tree.item(sel[0], "values")[1:3]
-        ok, text = self.svc.delete(name, "0" + str(phone).lstrip("0"))   # Treeview có thể làm mất số 0 đầu
+        ok, text = self.svc.delete(str(name), "0" + str(phone).lstrip("0"))   # Treeview có thể làm mất số 0 đầu
         self.show_all(text)
 
     def on_undo(self):
