@@ -3,7 +3,7 @@ import random
 import re
 
 from bst import BST
-from common import Contact, base_key, merge_sort, norm_phone, read_csv, write_csv
+from common import Contact, base_key, merge_sort, dedupe_sorted, norm_phone, read_csv, write_csv
 from linked_list import LinkedList, RecentList, UndoStack
 from sorted_array import SortedArray
 
@@ -33,6 +33,8 @@ class Service:
 
     def import_csv(self, path):
         contacts, errors = read_csv(path)
+        contacts = dedupe_sorted(merge_sort(contacts))  # giữ bản trùng xuất hiện đầu tiên
+        random.Random(0).shuffle(contacts)              # tránh BST suy biến
         self.load(contacts)
         return len(self.book), errors
 
@@ -40,9 +42,9 @@ class Service:
         write_csv(path, self.book.items())
 
     # Thêm / xóa / tìm
-    def add(self, name, phone, group="Khác"):
+    def add(self, name, phone, group="Khác", note= ""):
         try:
-            c = Contact(name, phone, group)
+            c = Contact(name, phone, group, note)
         except ValueError as e:
             return False, str(e)
         if not self.book.add(c):                      # khóa (tên, số) đã tồn tại
